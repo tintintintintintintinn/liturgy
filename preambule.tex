@@ -1,0 +1,74 @@
+\usepackage[T1]{fontenc} % encodage du document, propre à la diacratique latine
+\usepackage[svgnames, x11names]{xcolor} %pour les couleurs
+\usepackage{fontspec} %gestion des polices
+\usepackage{titlesec} %gestion simplifiée des titres de section
+%\usepackage[sf]{libertine} %typographie option pour les chiffres en ancien style
+\usepackage[defaultfeatures={Ligatures={Common, TeX}}, sflf]{libertine}
+\usepackage{multicol} %pour diviser le document en colonnes
+\usepackage[french]{babel} % langue du document
+\usepackage{lettrine}
+
+%--------------------------------------------------------------
+\newfontface\versiculum{Versiculum} %typograhpie de Solesmes pour R/ V/ A/
+\newfontface\juuji{Juuji} %typographie pour la croix (à la fin du document) 
+\setlength\columnsep{2.2em}
+
+
+\newcommand{\espparaph}{\vspace*{0.5em}} %espace entre les couplets/paragraphes
+
+\setlength{\parindent}{0pt} %supprime l’indentation au début de chaque paragraphe
+
+
+%--------------- DÉFINITION DES SYMBOLES CRUX, R/, A/, ET V/ -----------------
+\def\Vbar{\makebox[1.1em][l]{\large\versiculum{\rouge v}\,}}
+\def\Rbar{\makebox[1.1em][l]{\large\versiculum{\rouge r}\,}}
+\def\Abar{\makebox[1.1em][l]{\large\versiculum{\rouge a}\,}}
+\def\crux{\makebox[1.1em][l]{\juuji{\rouge †}\,}} %croix de fin
+
+
+\def\Vbarp{\makebox[1.1em][l]{\normalsize\versiculum{\rouge v}\,}} %définition de petits glyphes \small text
+\def\Rbarp{\makebox[1.1em][l]{\normalsize\versiculum{\rouge r}\,}}
+
+\newcommand{\puce}{{\rouge ~•\ }} %puce pour signifier une fin de verset
+ 
+\newcounter{couplet}
+
+%--------------- POUR LES COUPLETS ET PARAGRAPHES -----------------
+\newcommand{\nbr}[1]{{\rouge \up{#1}}} %pour indiquer un verset
+\newcommand{\couplet}[1]{{\small\bfseries\rouge #1}} %pour indiquer un couplet
+\newcommand{\coupnbre}{{\addtocounter{couplet}{1}\small\bfseries\rouge\thecouplet.~}} %pour indiquer un couplet
+\newcommand{\verset}[1]{{\small\bfseries\rouge\up{#1}}} %pour indiquer un couplet
+\newcommand{\ul}{\underline}
+
+\def\changemargin#1#2{\list{}{\rightmargin#2\leftmargin#1}\item[]}
+\let\endchangemargin=\endlist 
+
+\newcommand{\rubrica}[1]{{\small\itshape\mdseries\rouge #1}} %pour indiquer des rubriques
+
+\newcommand{\chant}[2]{{\vspace{0.85em}\setcounter{couplet}{0}\fontsize{15.5pt}{19pt}\selectfont\sffamily\bfseries\rouge{\MakeUppercase #1}\hfill\par}
+     {\nopagebreak\centering\normalsize\itshape #2\par}} %définit une commande \chant pour le titre de celui-ci
+   
+\newcommand{\chantbis}[2]{{\vspace{0.85em}\setcounter{couplet}{0}\fontsize{15.5pt}{19pt}\selectfont\sffamily\bfseries\rouge{\MakeUppercase #1}~---~\mdseries\itshape#2\par}}
+    
+\newcommand{\antienne}[1]{{\normalsize{\sffamily\bfseries{\MakeUppercase #1}}}} %commande \antienne pour un "sous-chant"
+    
+\newenvironment{traduction} %environnement de traduction (affiche le texte
+                            % en plus petit et décalé à gauche).
+    {\begin{changemargin}{10mm}{0mm}\itshape\sffamily\small}
+    {\end{changemargin}}
+
+\makeatletter
+\titleformat{\section} %format de section, en pratique : pour la date
+  {\rouge \Large\centering\bfseries\MakeUppercase\selectfont\addfontfeatures{LetterSpace=8}}
+  {}{0em}{}
+
+  \titlespacing*{\section}{0em}{0em}{0em}
+\makeatother
+
+%--------------- PAROLES EN TEXTE BRUT (voir paroles.lua) -----------------
+% \paroles[couplets]{titre}      couplets les uns sous les autres
+% \parolescote[couplets]{titre}  couplets deux par deux (nécessite \vis)
+% [couplets] est facultatif : [1,3] n'affiche que les couplets 1 et 3
+\directlua{formaterparoles = dofile("paroles.lua")}
+\newcommand{\paroles}[2][]{\par\directlua{formaterparoles("\luaescapestring{#2}", "\luaescapestring{#1}", false)}}
+\newcommand{\parolescote}[2][]{\par\directlua{formaterparoles("\luaescapestring{#2}", "\luaescapestring{#1}", true)}}

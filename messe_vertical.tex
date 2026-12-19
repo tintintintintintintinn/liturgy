@@ -1,0 +1,218 @@
+\documentclass[12pt]{book}
+\usepackage{fancyhdr} %en-tête et pied de page
+\usepackage{hyperref}
+\usepackage[a4paper]{geometry} %page en portrait
+
+\geometry{headheight=18pt, headsep=1mm, top=16mm, bottom=9mm, hmargin=11mm}
+\author{Aumônerie Centrale Méditerranée}
+
+\hypersetup{
+    hidelinks,
+    pdftitle = {Messe -- Aumônerie Centrale Méditerranée},
+    pdfauthor = {Aumônerie Centrale Méditerranée},
+    pdfcreator = {Aumônerie Centrale Méditerranée},
+}
+
+% =================== À MODIFIER CHAQUE SEMAINE ===================
+% Date de la messe (AAAA-MM-JJ) : le psaume, le verset de l’Alléluia, la semaine liturgique
+% et le saint/la fête du jour sont récupérés automatiquement sur l’API de l’AELF (aelf.py)
+% et écrits dans lectures.tex à chaque compilation (recette « aelf + lualatex »).
+\newcommand{\dateiso}{2026-12-16}
+
+% Titres des chants : les paroles sont cherchées dans les dossiers chants*/
+% Pour ne garder que certains couplets : \newcommand{\coupletsCommunion}{1,3}
+% (laisser vide pour les afficher tous)
+\newcommand{\titreEntree}{Vienne la rosée}
+\newcommand{\coupletsEntree}{1,2}
+\newcommand{\titreOffertoire}{—}
+\newcommand{\coupletsOffertoire}{}
+\newcommand{\titreCommunion}{Voici le Corps et le Sang du Seigneur}
+\newcommand{\coupletsCommunion}{1,2}
+\newcommand{\titreEnvoi}{Venez divin messie}
+\newcommand{\coupletsEnvoi}{1,2}
+% =================================================================
+
+\input{preambule.tex}
+
+% valeurs par défaut, remplacées par lectures.tex (généré par aelf.py)
+\newcommand{\datemesse}{\dateiso}
+\newcommand{\semaine}{}
+\newcommand{\fetedujour}{}
+\newcommand{\typepsaume}{PSAUME}
+\newcommand{\numeropsaume}{}
+\newcommand{\refrainpsaume}{}
+\newcommand{\versetalleluia}{}
+\InputIfFileExists{lectures.tex}{}{\ClassWarning{messe}{lectures.tex absent : lancer aelf.py}}
+\usepackage[fontsize=16pt]{fontsize} %taille du corps de texte
+\setlength{\parindent}{0pt}
+
+% deux blocs en vis-à-vis : \vis{largeur gauche}{gauche}{droite}
+\newcommand{\vis}[3]{\par\noindent
+    \begin{minipage}[t]{#1\linewidth}#2\end{minipage}\hfill
+    \begin{minipage}[t]{\dimexpr\linewidth-#1\linewidth-1.5em\relax}#3\end{minipage}\par\vspace{0.5em}}
+\newcommand{\trad}[1]{\itshape\sffamily\small #1}
+
+% Titres à la taille du texte et espacements serrés (disposition de Messe2005)
+\renewcommand{\espparaph}{\vspace*{0.3em}}
+\renewcommand{\chant}[2]{{\par\vspace{0.55em}\setcounter{couplet}{0}\sffamily\bfseries\rouge\MakeUppercase{#1}\par\nopagebreak}%
+    \if\relax\detokenize{#2}\relax\else{\centering\itshape #2\par}\fi}
+\renewcommand{\chantbis}[2]{{\par\vspace{0.55em}\setcounter{couplet}{0}\sffamily\bfseries\rouge\MakeUppercase{#1}~---~\mdseries\itshape#2\par\nopagebreak}}
+\titleformat{\section}{\rouge\Large\centering\bfseries\MakeUppercase}{}{0em}{}
+
+\definecolor{magnificatrouge}{RGB}{201, 10, 64}
+\newcommand{\rouge}{\color{magnificatrouge}} %couleur pour les rubriques
+
+% ------------------------- EN-TÊTE -------------------------
+    \pagestyle{fancy}
+    \fancyhf{}
+
+    \fancyhead[C]{\small\sffamily\semaine\ifx\fetedujour\empty\else~---~\fetedujour\fi}
+    %\fancyhead[C]{\small\sffamily Mémoire de Sainte Thérèse de l’Enfant Jésus, vierge}
+    %\fancyhead[C]{\small\sffamily Ascension du Seigneur}
+    %\fancyhead[R]{\footnotesize\sffamily 2026}
+    \renewcommand{\headrulewidth}{0pt} %suppression de la ligne séparant l’en-tête
+
+\begin{document}
+\setlength{\parindent}{0pt}\raggedcolumns
+
+\thispagestyle{fancy}\pagestyle{empty} %en-tête sur la première page seulement
+\section*{\datemesse}
+
+\raggedbottom
+    % ------------------------- CHANT D’ENTRÉE -------------------------        
+    \chantbis{ENTRÉE}{\titreEntree}
+    \parolescote[\coupletsEntree]{\titreEntree}
+
+    % ------------------------- KYRIE ELEISON -------------------------
+        \chant{KÝRIE ELÉISON}{}
+        \vis{0.56}{%
+            \par \Vbar Kýrie eléison. \hspace*{1.8em}
+            \Rbar\textbf{Kýrie eléison.}
+            \par \Vbar Christe eléison. \hspace*{1em}
+            \Rbar\textbf{Christe eléison. }
+            \par \Vbar Kýrie eléison. \hspace*{1.8em}
+            \Rbar\textbf{Kýrie eléison.}}{%
+        \trad{%
+            Seigneur, prends pitié. \textit{(bis)}\\
+            Ô Christ, prends pitié. \textit{(bis)}\\
+            Seigneur, prends pitié. \textit{(bis)}}}
+
+    % ------------------------- GLORIA IN EXCELISIS DEO -------------------------
+        %\chant{GLORIA}{}
+        %Gloire à Dieu au plus haut des cieux,
+        %\textbf{et paix sur la terre aux hommes qu’il aime.}
+        %nous te louons, nous te bénissons, nous t’adorons,
+        %\textbf{nous te glorifions, nous te rendons grâce, pour ton immense gloire,}
+        %Seigneur Dieu, Roi du ciel, Dieu le Père tout-puissant.
+
+        %\espparaph
+
+        %\textbf{Seigneur, Fils unique, Jésus-Christ,}
+        %Seigneur Dieu, Agneau de Dieu, le Fils du Père~;
+        %\textbf{toi qui enlèves les péchés du monde, prends pitié de nous~;}
+        %toi qui enlèves les péchés du monde, reçois notre prière~;
+        %\textbf{toi qui es assis à la droite du Père, prends pitié de nous.}
+
+        %\espparaph
+
+        %Car toi seul es saint, toi seul es Seigneur, \textbf{toi seul es le Très-Haut~:}
+        %Jésus-Christ, avec le Saint-Esprit, \textbf{dans la gloire de Dieu le Père. Amen.}
+
+     %------------------------- PSAUME OU CANTIQUE -------------------------
+        \chantbis{\typepsaume}{\numeropsaume}
+        {\Rbar\bfseries\refrainpsaume}
+
+    %\vfill\mbox{}\columnbreak %pour sauter la colonne en cours
+
+    % ------------------------- ÉVANGILE -------------------------
+        \chant{ÉVANGILE}{}
+        \versetalleluia
+
+    %\chant{CREDO}{}
+    
+    %\vfill\mbox{}\columnbreak
+
+    % ------------------------- CHANT D’OFFERTOIRE -------------------------
+        \chantbis{OFFERTOIRE}{\titreOffertoire}
+        \paroles[\coupletsOffertoire]{\titreOffertoire}
+
+    % ------------------------- SANCTUS -------------------------
+        %\newpage
+        \chant{SANCTUS}{}
+        \vspace{-0.6em}
+        \vis{0.52}{%
+        \lettrine{\rouge S}{anctus}, Sanctus, Sanctus,\\ Dóminus Deus Sábaoth.\\
+        Pleni sunt cæli et terra glória tua.\\
+        Hosánna in excélsis.\\
+        Benedíctus qui venit in nómine Dómini.\\
+        Hosánna in excélsis.}{%
+        \trad{%
+            Saint~! Saint~! Saint, le Seigneur, Dieu de l’univers~!\\
+            Le ciel et la terre sont remplis de ta gloire.\\
+            Hosanna au plus haut des cieux~!\\
+            Béni soit celui qui vient au nom du Seigneur.\\
+            Hosanna au plus haut des cieux~!}}
+        %------------------------------ %
+
+    %\vfill\mbox{}\columnbreak
+
+    % ------------------------- AGNUS DEI -------------------------
+        \newpage
+        \chant{AGNUS DEI}{}
+        \vspace{-0.6em}
+        \vis{0.52}{%
+        \lettrine{\rouge A}{gnus} Dei, qui tollis peccáta mundi, \\miserére nobis.\\
+            Agnus Dei, qui tollis peccáta mundi, \\miserére nobis.\\
+            Agnus Dei, qui tollis peccáta mundi,\\ dona nobis pacem.}{%
+        \trad{%
+             Agneau de Dieu, \\qui enlèves les péchés du monde, \\prends pitié de nous. \textit{(bis)} \\
+             Agneau de Dieu, \\qui enlèves les péchés du monde, \\donne-nous la paix.}}
+
+    %\vfill\mbox{} \columnbreak
+
+    % ------------------------- CHANT DE COMMUNION -------------------------
+    \chantbis{COMMUNION}{\titreCommunion}
+    \parolescote[\coupletsCommunion]{\titreCommunion}
+
+    %\vfill\mbox{}\columnbreak
+
+    %\chant{ANTIENNE MARIALE}%{Regína cǽli}
+    %Regína cǽli, {\rouge *} lǽtáre, allelúia :\\
+    %Quia quem meruísti portáre, allelúia :\\
+    %Resurréxit, sicut dixit, allelúia : \\
+    %Ora pro nobis Deum, allelúia.
+
+    %\chant{ANTIENNE MARIALE}{}%{Regína cǽli}
+    %\lettrine{\rouge S}{alve}, Regína,
+    %Mater misericórdiæ,
+    %vita dulcédo et spes nostra, salve.
+    %Ad te clamámus,
+    %éxsules fílii Evæ.
+    %Ad te suspirámus, geméntes et flentes
+    %in hac lacrymárum valle.
+    %Eia ergo, advocáta nostra,
+    %illos tuos misericórdes óculos ad nos convérte.
+    %Et Jesum benedíctum fructum ventris tui,
+    %nobis, post hoc exsílium, osténde.
+    %O clemens, o pia, o dulcis
+    %Virgo María~!
+    %Regína cǽli, {\rouge *} lǽtáre, allelúia :\\
+    %Quia quem meruísti portáre, allelúia :\\
+    %Resurréxit, sicut dixit, allelúia : \\
+    %Ora pro nobis Deum, allelúia.
+
+    % ------------------------- CHANT D’ENVOI -------------------------
+    \chantbis{ENVOI}{\titreEnvoi}
+    \paroles[\coupletsEnvoi]{\titreEnvoi}
+
+    % ------------------------- CROIX DE FIN -------------------------
+    % FIN DE LA FEUILLE PAS NÉCESSAIREMENT À MODIFIER
+        \par\vfill
+        \begin{center}
+            \setlength{\topsep}{0pt}
+            {\large\crux}\par\vspace{0.5em}
+            {\sffamily\footnotesize Aumônerie Château-Gombert -- École Centrale Méditerranée\par}
+            {\itshape\sffamily\footnotesize Messe le mercredi à 12h30.\par}
+        \end{center}
+
+\end{document}

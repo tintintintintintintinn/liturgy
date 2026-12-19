@@ -1,0 +1,42 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Chercher un chant",
+            "type": "process",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/chercher_chant.py",
+                "${input:titre}",
+                "--dossier",
+                "${input:dossier}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "always",
+                "focus": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "titre",
+            "type": "promptString",
+            "description": "Titre (ou début du titre) du chant"
+        },
+        {
+            "id": "dossier",
+            "type": "command",
+            "command": "shellCommand.execute",
+            "args": {
+                "command": "{ ls -d chants*/ | sed 's:/$::'; echo chants_divers; } | sort -u",
+                "cwd": "${workspaceFolder}",
+                "description": "Où enregistrer les paroles ?"
+            }
+        }
+    ]
+}
