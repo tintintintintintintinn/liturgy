@@ -1,0 +1,6 @@
+.env
+.log
+.aux
+.fdb_latexmk
+.fls
+.pdf
